@@ -1,0 +1,528 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.root {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--color-text-primary);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 2.5rem;
+  border: 0.5px solid var(--color-border-tertiary);
+}
+
+.hero-art {
+  display: block;
+  width: 100%;
+}
+
+.hero-body {
+  padding: 1.75rem 1.75rem 1.5rem;
+  background: var(--color-background-primary);
+  border-top: 0.5px solid var(--color-border-tertiary);
+  text-align: center;
+}
+
+.hero-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin-bottom: 4px;
+}
+
+.hero-sub {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+}
+
+.hero-tagline {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  margin-bottom: 14px;
+}
+
+.urdu-line {
+  font-size: 18px;
+  color: var(--color-text-secondary);
+  margin-bottom: 14px;
+  font-family: 'EB Garamond', serif;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 3px 11px;
+  border-radius: 100px;
+  border: 0.5px solid;
+}
+
+.b-teal { background:#E1F5EE; color:#0F6E56; border-color:#5DCAA5; }
+.b-blue { background:#E6F1FB; color:#185FA5; border-color:#85B7EB; }
+.b-amber { background:#FAEEDA; color:#854F0B; border-color:#EF9F27; }
+.b-purple { background:#EEEDFE; color:#3C3489; border-color:#AFA9EC; }
+.b-coral { background:#FAECE7; color:#993C1D; border-color:#F0997B; }
+
+.sec { margin-bottom: 2.5rem; }
+
+.sec-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+
+.sec-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-width: 30px;
+}
+
+.sec-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.sec-icon {
+  width: 28px; height: 28px;
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+
+.rules {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rule {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 10px 13px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-tertiary);
+}
+
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.d-teal { background: #1D9E75; }
+.d-blue { background: #378ADD; }
+.d-amber { background: #BA7517; }
+.d-red { background: #E24B4A; }
+.d-purple { background: #534AB7; }
+
+.hl {
+  border: 0.5px solid var(--color-border-tertiary);
+  border-left: 3px solid #1D9E75;
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  padding: 12px 16px;
+  background: var(--color-background-secondary);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+  margin-top: 10px;
+}
+
+.hl.amber { border-left-color: #BA7517; }
+.hl.blue { border-left-color: #378ADD; }
+.hl.red { border-left-color: #E24B4A; }
+.hl.purple { border-left-color: #534AB7; }
+.hl.gold { border-left-color: #BA7517; }
+
+.charge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.charge-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.1rem;
+}
+
+.c-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 6px; }
+.c-amt { font-family: 'EB Garamond', serif; font-size: 26px; font-weight: 500; line-height: 1; }
+.c-unit { font-size: 12px; color: var(--color-text-secondary); margin-top: 3px; }
+.c-note { font-size: 12px; color: var(--color-text-tertiary); font-style: italic; margin-top: 4px; }
+
+.pen-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.pen-table th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-secondary); padding: 8px 12px; border-bottom: 0.5px solid var(--color-border-secondary); }
+.pen-table td { padding: 9px 12px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: top; line-height: 1.5; }
+.pen-table tr:last-child td { border-bottom: none; }
+.pen-amt { font-family: 'EB Garamond', serif; font-size: 15px; font-weight: 600; color: #A32D2D; white-space: nowrap; }
+
+.charity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.charity-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1rem 0.9rem;
+}
+
+.ch-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+.ch-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.ch-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.55; }
+
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 2.5rem 0; }
+
+.footer {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 0.5px solid var(--color-border-tertiary);
+}
+
+.footer-main { font-family: 'EB Garamond', serif; font-style: italic; font-size: 16px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.footer-urdu { font-size: 17px; color: var(--color-text-tertiary); margin-bottom: 8px; }
+.footer-meta { font-size: 12px; color: var(--color-text-tertiary); }
+</style>
+
+<div class="root">
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Hadeed Library Policy Framework for Karachi, Sindh, Pakistan — a comprehensive member handbook covering charges, rules, conduct, penalties, charity, and shared values.</h2>
+
+<div class="hero">
+  <img src="Library Cover Photo.jpeg" alt="Library Cover Photo" class="hero-art" style="width: 100%; height: auto; display: block; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;">
+  <div class="hero-body">
+    <p class="hero-sub">Hadeed Library — Member Policy Framework</p>
+    <h1 class="hero-title">Library Handbook</h1>
+    <p class="hero-tagline">"A library built by aspirants, sustained by members, guided by values."</p>
+    <p class="urdu-line">Seeking knowledge is an obligation upon every person.</p>
+    <div class="badges">
+      <span class="badge b-teal">Non-Profit Member-Maintained</span>
+    </div>
+  </div>
+</div>
+
+<div style="text-align: center; margin: 2rem 0 1.5rem; font-family: 'EB Garamond', serif; font-size: 16px; color: #1A5070; font-style: italic; line-height: 1.6; padding: 0 20px;">
+  Dedicated to Pakistan, a land of immense resilience and unyielding potential;<br>
+  to Sindh, the enduring cradle of civilization and a beacon of culture;<br>
+  and to Karachi, the heart of Sindh—an undisputed capital of opportunity and the city of lights.
+</div>
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 01</span>
+    <h2 class="sec-title">Preamble &amp; mission</h2>
+    <div class="sec-icon">📖</div>
+  </div>
+  <div class="hl blue">
+    <img src="library_diversity_visual.png" alt="Diversity, Education and Culture Visual" style="float: right; width: 35%; margin-left: 20px; margin-bottom: 10px; border-radius: 8px; border: 0.5px solid var(--color-border-tertiary); box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    This Library is a community-owned, non-profit academic space rooted in the spirit of Karachi — a city that has always rewarded hard work, resilience, and the hunger for knowledge. It serves students and professionals preparing for competitive examinations including CA, ACCA, CSS, MDCAT, ECAT, job-related certifications, and all other academic endeavours. It operates without institutional funding and is sustained entirely through the collective contributions of its members. Every rule herein is an expression of our shared values: mutual respect, discipline, and the belief that knowledge — <em>ilm</em> — is a right that belongs to everyone.
+  </div>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 02</span>
+    <h2 class="sec-title">Charity &amp; community contributions</h2>
+    <div class="sec-icon">🌱</div>
+  </div>
+  <div class="hl purple" style="margin-bottom:14px;">
+    In the tradition of <em>sadaqah</em> and collective generosity that defines the spirit of Karachi and Sindh, this library warmly welcomes and encourages charitable contributions from members, alumni, professionals, and well-wishers. Every contribution — however modest — is an investment in the future of someone's ambitions. "One who shares knowledge becomes enlightened themselves."
+  </div>
+  <div class="charity-grid">
+    <div class="charity-card">
+      <span class="ch-icon">💰</span>
+      <div class="ch-title">Financial contribution</div>
+      <div class="ch-desc">Monetary donations to support maintenance, utilities, or purchasing new resources for the library.</div>
+    </div>
+    <div class="charity-card">
+      <span class="ch-icon">📗</span>
+      <div class="ch-title">Books &amp; study resources</div>
+      <div class="ch-desc">Textbooks, past papers, guide books, CA / ACCA / CSS / MDCAT / ECAT reference materials.</div>
+    </div>
+    <div class="charity-card">
+      <span class="ch-icon">✏️</span>
+      <div class="ch-title">Stationery &amp; supplies</div>
+      <div class="ch-desc">Pens, pencils, markers, highlighters, paper, notebooks, and any general-use stationery items.</div>
+    </div>
+    <div class="charity-card">
+      <span class="ch-icon">💻</span>
+      <div class="ch-title">Technology &amp; devices</div>
+      <div class="ch-desc">Computers, laptops, Chromebooks, tablets, or any tech that can facilitate members' learning.</div>
+    </div>
+    <div class="charity-card">
+      <span class="ch-icon">🪑</span>
+      <div class="ch-title">Furniture &amp; fixtures</div>
+      <div class="ch-desc">Study chairs, tables, desks, shelves, whiteboards, or any item that improves the library environment.</div>
+    </div>
+    <div class="charity-card">
+      <span class="ch-icon">🔌</span>
+      <div class="ch-title">Utilities &amp; equipment</div>
+      <div class="ch-desc">Extension cords, fans, lighting, printers, Air Conditioners, or any equipment that supports daily library operations.</div>
+    </div>
+  </div>
+  <ul class="rules">
+    <li class="rule"><span class="dot d-purple"></span><span>All contributions will be received with gratitude by the Library Incharge and formally logged in the Library Contributions Register. A written acknowledgement will be issued to every contributor.</span></li>
+    <li class="rule"><span class="dot d-purple"></span><span><strong>Contributors will be publicly acknowledged</strong> and recognized through the library's official social media handles and notice board as a token of sincere appreciation. Their generosity will be shared with the entire member community.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span>No contribution is too small. A single pen donated with sincerity carries as much respect as a donated device. All contributors, regardless of the scale of their giving, will be honored equally with dignity and gratitude.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span>Donated technology and equipment remains the property of the library community. It will be maintained responsibly, used transparently, and may not be removed or claimed back once formally donated.</span></li>
+  </ul>
+</div>
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 03</span>
+    <h2 class="sec-title">Care of library property</h2>
+    <div class="sec-icon">🏛</div>
+  </div>
+  <ul class="rules">
+    <li class="rule"><span class="dot d-teal"></span><span>Members are responsible for maintaining the cleanliness of their study area. Waste must be disposed of in designated bins. Leaving a workspace untidy is a discourtesy to fellow members.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span>Library books, reference materials, and shared resources must be handled with care and returned to their designated location after use.</span></li>
+    <li class="rule"><span class="dot d-amber"></span><span>Any deliberate or negligent damage to furniture, fixtures, or library property will be assessed and the responsible member will be charged the actual cost of repair or replacement.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span>Writing on, marking, or defacing library walls, desks, chairs, or any shared resource is strictly prohibited.</span></li>
+  </ul>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 04</span>
+    <h2 class="sec-title">Book &amp; resource borrowing</h2>
+    <div class="sec-icon">📚</div>
+  </div>
+  <ul class="rules">
+    <li class="rule"><span class="dot d-blue"></span><span>Members in good standing may borrow up to <strong>2 books or resources at a time</strong> for a period of <strong>7 days</strong>, extendable by 3 days upon prior request to the Library Incharge.</span></li>
+    <li class="rule"><span class="dot d-blue"></span><span>Reference books and resources, periodicals, newspapers, and past exam papers are for <strong>in-library use only</strong> and cannot be borrowed or taken outside.</span></li>
+    <li class="rule"><span class="dot d-amber"></span><span>Overdue books and resources will be charged at <strong>PKR 20 per day, per item</strong>. Members with outstanding dues may not borrow additional materials until all dues are cleared.</span></li>
+    <li class="rule"><span class="dot d-red"></span><span>Loss or irreparable damage of a borrowed book or resource will require the member to replace it with the same title/item, or pay the current market value as assessed by the Library Incharge.</span></li>
+  </ul>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 05</span>
+    <h2 class="sec-title">Membership &amp; charges</h2>
+    <div class="sec-icon">💳</div>
+  </div>
+  <div class="charge-grid">
+    <div class="charge-card">
+      <div class="c-label">Registration fee</div>
+      <div class="c-amt">PKR 200</div>
+      <div class="c-unit">One-time, non-refundable</div>
+      <div class="c-note">Paid at enrollment to activate membership</div>
+    </div>
+    <div class="charge-card">
+      <div class="c-label">Monthly membership</div>
+      <div class="c-amt">PKR 500</div>
+      <div class="c-unit">Per calendar month</div>
+      <div class="c-note">Billed while registration is active</div>
+    </div>
+    <div class="charge-card">
+      <div class="c-label">Guest / day pass</div>
+      <div class="c-amt">PKR 100</div>
+      <div class="c-unit">Per single visit</div>
+      <div class="c-note">Available with prior permission</div>
+    </div>
+    
+  </div>
+  <div class="hl amber">
+    <strong>Notice on charges:</strong> All fees are used exclusively for library maintenance, utilities, stationery, and upkeep. This library generates no profit. Charges are kept at the minimum necessary as a matter of principle. A transparent financial summary will be shared with all registered members on a quarterly basis. Please note that charges may be revised from time to time; the latest fee structure will always be formally communicated to members via our official community forums.
+  </div>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 06</span>
+    <h2 class="sec-title">Our shared values</h2>
+    <div class="sec-icon">🌿</div>
+  </div>
+
+  <svg width="100%" viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" role="img">
+    <title>Four core values of the library</title>
+    <desc>Four illustrated value cards: Ilm (Knowledge), Adab (Respect), Khidmat (Service), Ittefaq (Unity)</desc>
+    
+    <rect x="10" y="10" width="148" height="110" rx="8" fill="#1D9E75" opacity="0.95"/>
+    <text x="84" y="60" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">Ilm</text>
+    <text x="84" y="80" text-anchor="middle" fill="#E8F6F1" font-size="14">Knowledge</text>
+    <text x="84" y="100" text-anchor="middle" fill="#C4E7DA" font-size="11.5">The foundation</text>
+
+    <rect x="178" y="10" width="148" height="110" rx="8" fill="#534AB7" opacity="0.95"/>
+    <text x="252" y="60" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">Adab</text>
+    <text x="252" y="80" text-anchor="middle" fill="#EBEAFD" font-size="14">Respect</text>
+    <text x="252" y="100" text-anchor="middle" fill="#D3D1F5" font-size="11.5">The character</text>
+
+    <rect x="346" y="10" width="148" height="110" rx="8" fill="#BA7517" opacity="0.95"/>
+    <text x="420" y="60" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">Khidmat</text>
+    <text x="420" y="80" text-anchor="middle" fill="#FDF3E6" font-size="14">Service</text>
+    <text x="420" y="100" text-anchor="middle" fill="#F8DFBE" font-size="11.5">The purpose</text>
+
+    <rect x="514" y="10" width="148" height="110" rx="8" fill="#E24B4A" opacity="0.95"/>
+    <text x="588" y="60" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">Ittefaq</text>
+    <text x="588" y="80" text-anchor="middle" fill="#FDECEB" font-size="14">Unity</text>
+    <text x="588" y="100" text-anchor="middle" fill="#FAD1D1" font-size="11.5">The strength</text>
+  </svg>
+
+  <div class="hl" style="margin-top:14px;">
+    This library belongs to its members. No institution funds it from outside; no authority governs it from above. It is a reflection of the collective will, discipline, and sincerity of each person who walks through its doors. We ask every member to treat this space as their own — not just in rights, but in responsibility. Encourage those who are struggling. Share knowledge freely. Greet a fellow member with warmth. Let this library be a place not just of academic preparation, but of character — where ambition and humility coexist, where Karachi's celebrated resilience meets the hunger for a better tomorrow, and where every student finds the environment they deserve.
+  </div>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 07</span>
+    <h2 class="sec-title">Code of conduct</h2>
+    <div class="sec-icon">🤝</div>
+  </div>
+  <ul class="rules">
+    <li class="rule"><span class="dot d-teal"></span><span><strong>Silence is paramount.</strong> Members must maintain absolute silence in all study areas. Conversations, if necessary, are restricted to the designated common area and kept to a whisper.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span><strong>Mobile phones</strong> must be set to silent or switched off upon entry. Phone calls are strictly prohibited inside the library premises.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span><strong>Mutual respect is foundational.</strong> Every member — regardless of background, academic level, gender, language, or profession — deserves courtesy and dignity at all times. Discriminatory, dismissive, or disrespectful conduct will not be tolerated.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span><strong>Seat reservation</strong> is permitted for up to <strong>30 minutes</strong> in the member's absence. Seats unoccupied beyond 30 minutes may be offered to waiting members by library staff.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span><strong>Personal belongings</strong> are the sole responsibility of the member. The library does not bear liability for lost or stolen items.</span></li>
+    <li class="rule"><span class="dot d-blue"></span><span><strong>Food and beverages</strong> (except capped water bottles) are not permitted in the main study hall. A designated area is available for meals and snacks during break hours.</span></li>
+    <li class="rule"><span class="dot d-blue"></span><span><strong>Operating hours</strong> will be communicated by the Library Incharge and may vary based on season, examinations, and community needs. Please confirm current hours before visiting.</span></li>
+  </ul>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 08</span>
+    <h2 class="sec-title">Registration policy</h2>
+    <div class="sec-icon">⏸</div>
+  </div>
+  <ul class="rules">
+    <li class="rule"><span class="dot d-teal"></span><span>Any member who does not plan to use the library for <strong>more than one calendar month</strong> must formally inform the Library Incharge in writing (or via the official WhatsApp/register) to request a <strong>Registration Suspension</strong>.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span>Once registration is suspended, <strong>no monthly membership charges will be billed</strong> during the suspension period. The member may rejoin at any time by notifying the Library Incharge.</span></li>
+    <li class="rule"><span class="dot d-amber"></span><span>If a member fails to suspend their registration and remains absent without notice, <strong>monthly charges will continue to accrue</strong> during the period of inactivity. Outstanding dues must be cleared before the member may resume access.</span></li>
+    <li class="rule"><span class="dot d-blue"></span><span>Upon returning from suspension, a member pays a nominal <strong>reinstatement fee of PKR 100</strong> in lieu of a fresh registration fee, and resumes normal monthly membership from that date.</span></li>
+  </ul>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 09</span>
+    <h2 class="sec-title">Penalty schedule</h2>
+    <div class="sec-icon">⚖</div>
+  </div>
+  <table class="pen-table">
+    <thead>
+      <tr>
+        <th style="width:52%">Violation</th>
+        <th>Penalty (PKR)</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Causing noise or disturbance in study area</td><td><span class="pen-amt">50 – 100</span></td><td>Warning issued on first instance</td></tr>
+      <tr><td>Receiving a phone call inside the library</td><td><span class="pen-amt">50</span></td><td>Per incident</td></tr>
+      <tr><td>Unauthorized seat reservation beyond 30 minutes</td><td><span class="pen-amt">50</span></td><td>Warning first; fine on repeat</td></tr>
+      <tr><td>Food or drink in the main study hall</td><td><span class="pen-amt">50</span></td><td>Applies to all food items</td></tr>
+      <tr><td>Failure to return borrowed book or resource on time</td><td><span class="pen-amt">20/day per item</span></td><td>Accrues from due date</td></tr>
+      <tr><td>Damage to library property or resources</td><td><span class="pen-amt">At cost</span></td><td>Repair or replacement value</td></tr>
+      <tr><td>Disrespectful or aggressive conduct toward any member</td><td><span class="pen-amt">200 + Review</span></td><td>May result in suspension</td></tr>
+      <tr><td>Allowing unauthorized entry on your membership</td><td><span class="pen-amt">200</span></td><td>Membership suspension possible</td></tr>
+      <tr><td>Defacing walls, desks, or any library property</td><td><span class="pen-amt">500 + Repair cost</span></td><td>Serious breach; ban possible</td></tr>
+      <tr><td>Non-payment of dues without suspension notice</td><td><span class="pen-amt">500 + 50 late fee</span></td><td>Per month; charges continue until suspended</td></tr>
+    </tbody>
+  </table>
+  <div class="hl red" style="margin-top:12px;">
+    Penalty revenue is not profit. All collected penalties are reinvested into library maintenance and improvement. Penalties exist not as punishment but as a shared commitment to protect the environment every member depends upon. Please note that penalty rates may be adjusted periodically; the most current schedule will always be communicated within our official member forums.
+  </div>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 10</span>
+    <h2 class="sec-title">Grievances &amp; dispute resolution</h2>
+    <div class="sec-icon">🗂</div>
+  </div>
+  <ul class="rules">
+    <li class="rule"><span class="dot d-teal"></span><span>Any member who feels aggrieved by a penalty, fellow member's conduct, or library policy may submit a written complaint to the Library Incharge within <strong>3 days</strong> of the incident.</span></li>
+    <li class="rule"><span class="dot d-teal"></span><span>Complaints will be reviewed by the Library Committee within <strong>5 working days</strong>. The member will be informed of the outcome in writing.</span></li>
+    <li class="rule"><span class="dot d-blue"></span><span>All disputes will be resolved through dialogue and mutual understanding. The Library Committee's decision, made in good faith, will be considered final and binding.</span></li>
+  </ul>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="sec-num">§ 11</span>
+    <h2 class="sec-title">Membership termination</h2>
+    <div class="sec-icon">🚪</div>
+  </div>
+  <ul class="rules">
+    <li class="rule"><span class="dot d-amber"></span><span>The Library Committee reserves the right to suspend or permanently terminate the membership of any individual found to be in repeated or serious violation of this policy framework.</span></li>
+    <li class="rule"><span class="dot d-amber"></span><span>Termination decisions will not be taken arbitrarily. The member in question will be given an opportunity to present their case before any permanent action is taken.</span></li>
+    <li class="rule"><span class="dot d-red"></span><span><strong>Any member found involved in theft, vandalism, or harassment will face immediate termination of membership — without refund of any dues paid — and a formal legal complaint will be filed with the relevant authorities, including the local Police, as warranted by the nature of the incident.</strong> The library holds zero tolerance for such conduct. This space belongs to all members and will be protected accordingly.</span></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  <p class="footer-main">"A library for members, taken care of by members."</p>
+  <p class="footer-urdu">The light of knowledge belongs to all.</p>
+  <p class="footer-meta">This policy is effective from the date of adoption by the Library Committee.<br>Revisions will be communicated to all registered members in advance.<br>Hadeed Library — Karachi, Sindh, Pakistan.</p>
+</div>
+
+</div>
